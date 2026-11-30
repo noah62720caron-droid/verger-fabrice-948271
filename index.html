@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Verger de Fabrice</title>
+    <style>
+        :root {
+            --vert-fonce: #2d4c3e;
+            --vert-clair: #e8f0ec;
+            --creme: #faf8f5;
+            --texte: #2c3531;
+            --gris: #6b7a73;
+            --blanc: #ffffff;
+            --rouge: #c0392b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--creme);
+            color: var(--texte);
+            padding-bottom: 90px;
+        }
+
+        /* Bannière d'accueil */
+        .hero {
+            position: relative;
+            height: 210px;
+            background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.72)), 
+                              url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            color: var(--blanc);
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+        }
+
+        .btn-hero-photo {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(4px);
+            color: var(--blanc);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        .hero h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .hero p {
+            font-size: 0.95rem;
+            opacity: 0.92;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* Barre de recherche */
+        .search-box {
+            margin-bottom: 18px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 1px solid #dce3df;
+            background: var(--blanc);
+            font-size: 1rem;
+            color: var(--texte);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--vert-fonce);
+        }
+
+        /* Grille des catégories */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .cat-btn {
+            background: var(--blanc);
+            border: 2px solid transparent;
+            border-radius: 18px;
+            padding: 18px 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            cursor: pointer;
+            transition: transform 0.15s, border-color 0.15s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cat-btn:active {
+            transform: scale(0.97);
+        }
+
+        .cat-btn:hover {
+            border-color: var(--vert-fonce);
+        }
+
+        .cat-icon {
+            font-size: 2.2rem;
+        }
+
+        .cat-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--vert-fonce);
+        }
+
+        .cat-count {
+            font-size: 0.8rem;
+            color: var(--gris);
+            background: var(--vert-clair);
+            padding: 3px 10px;
+            border-radius: 12px;
+        }
+
+        /* En-tête de catégorie (Retour + Supprimer catégorie) */
+        .header-categorie {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .header-gauche {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-retour {
+            background: var(--blanc);
+            border: 1px solid #ddd;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--vert-fonce);
+            cursor: pointer;
+        }
+
+        .btn-suppr-cat {
+            background: #fdecea;
+            color: var(--rouge);
+            border: 1px solid #f5c6cb;
+            padding: 9px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Cartes des variétés */
+        .arbres-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .arbre-card {
+            background: var(--blanc);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .arbre-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            background-color: var(--vert-clair);
+        }
+
+        .arbre-content {
+            padding: 16px;
+        }
+
+        .arbre-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .arbre-nom {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--vert-fonce);
+        }
+
+        .arbre-emplacement {
+            font-size: 0.8rem;
+            background: var(--vert-clair);
+            color: var(--vert-fonce);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .arbre-infos {
+            font-size: 0.9rem;
+            color: var(--texte);
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .arbre-notes {
+            font-size: 0.88rem;
+            color: var(--gris);
+            background: var(--creme);
+            padding: 10px;
+            border-radius: 10px;
+            border-left: 3px solid var(--vert-fonce);
+            margin-bottom: 12px;
+        }
+
+        .btn-edit-card {
+            width: 100%;
+            padding: 10px;
+            background: var(--vert-clair);
+            color: var(--vert-fonce);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        /* Bouton flottant en bas à droite */
+        .fab-add {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--vert-fonce);
+            color: var(--blanc);
+            border: none;
+            padding: 16px 22px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(45, 76, 62, 0.35);
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .fab-add:active {
+            transform: scale(0.96);
+        }
+
+        /* Fenêtres Modales */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 200;
+        }
+
+        @media (min-width: 600px) {
+            .modal-overlay {
+                align-items: center;
+                padding: 20px;
+            }
+        }
+
+        .modal-box {
+            background: var(--blanc);
+            width: 100%;
+            max-width: 500px;
+            max-height: 92vh;
+            overflow-y: auto;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            padding: 24px 20px;
+        }
+
+        @media (min-width: 600px) {
+            .modal-box {
+                border-radius: 24px;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .modal-header h3 {
+            color: var(--vert-fonce);
+            font-size: 1.3rem;
+        }
+
+        .btn-close {
+            background: var(--creme);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--texte);
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--vert-fonce);
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5ddd9;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            background: var(--creme);
+        }
+
+        textarea.form-control {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .photo-preview {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-top: 8px;
+            background: var(--vert-clair);
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-save {
+            background: var(--vert-fonce);
+            color: var(--blanc);
+            border: none;
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-delete {
+            background: #fdecea;
+            color: var(--rouge);
+            border: none;
+            padding: 12px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Barre de sauvegarde */
+        .backup-bar {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8e4;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-backup {
+            background: var(--blanc);
+            border: 1px solid #ccd5d0;
+            color: var(--gris);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bannière photo -->
+    <div class="hero" id="hero-banner">
+        <button class="btn-hero-photo" onclick="document.getElementById('input-hero-photo').click()">📷 Photo du verger</button>
+        <input type="file" id="input-hero-photo" accept="image/*" class="hidden" onchange="changerPhotoHero(event)">
+        <h1>Le Verger de Fabrice</h1>
+        <p id="compteur-total">Répertoire des variétés</p>
+    </div>
+
+    <div class="container">
+        
+        <!-- Barre de recherche rapide -->
+        <div class="search-box">
+            <input type="text" id="champ-recherche" class="search-input" placeholder="🔍 Rechercher une variété (ex: Bergeron, Kaki...)" oninput="rechercherArbre()">
+        </div>
+
+        <!-- ÉCRAN 1 : Les catégories -->
+        <div id="ecran-categories">
+            <div class="categories-grid" id="grille-categories"></div>
+            
+            <div class="backup-bar">
+                <button class="btn-backup" onclick="exporterDonnees()">💾 Sauvegarder les données</button>
+                <button class="btn-backup" onclick="document.getElementById('input-import').click()">📂 Restaurer une sauvegarde</button>
+                <input type="file" id="input-import" accept=".json" class="hidden" onchange="importerDonnees(event)">
+            </div>
+        </div>
+
+        <!-- ÉCRAN 2 : La liste des variétés d'une catégorie -->
+        <div id="ecran-arbres" class="hidden">
+            <div class="header-categorie">
+                <div class="header-gauche">
+                    <button class="btn-retour" onclick="afficherCategories()">← Retour</button>
+                    <h2 id="titre-categorie" style="color: var(--vert-fonce); font-size: 1.3rem;"></h2>
+                </div>
+                <button id="btn-supprimer-cat" class="btn-suppr-cat" onclick="supprimerCategorieActive()">🗑️ Supprimer la catégorie</button>
+            </div>
+            <div class="arbres-list" id="liste-arbres"></div>
+        </div>
+
+    </div>
+
+    <!-- BOUTON FLOTTANT DYNAMIQUE -->
+    <button id="bouton-flottant" class="fab-add" onclick="actionBoutonFlottant()">+ Nouvelle catégorie</button>
+
+    <!-- MODALE 1 : CRÉER UNE CATÉGORIE -->
+    <div id="modal-categorie" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Nouvelle catégorie</h3>
+                <button class="btn-close" onclick="fermerModalCategorie()">✕</button>
+            </div>
+
+            <div class="form-group">
+                <label>Nom de l'espèce / catégorie *</label>
+                <input type="text" id="cat-nom" class="form-control" placeholder="Ex: Figuiers, Pêchers, Vignes...">
+            </div>
+
+            <div class="form-group">
+                <label>Choisir une icône</label>
+                <select id="cat-icone" class="form-control">
+                    <option value="🌳">🌳 Arbre (générique)</option>
+                    <option value="🍎">🍎 Pommier</option>
+                    <option value="🍐">🍐 Poirier</option>
+                    <option value="🍑">🍑 Pêcher / Abricotier</option>
+                    <option value="🍒">🍒 Cerisier / Petits fruits rouges</option>
+                    <option value="🟣">🟣 Prunier / Figuier</option>
+                    <option value="🍇">🍇 Vigne / Raisin</option>
+                    <option value="🍊">🍊 Agrume</option>
+                    <option value="🥝">🥝 Kiwi / Feijoa</option>
+                    <option value="🌰">🌰 Châtaignier / Amandier / Noyer</option>
+                    <option value="🌿">🌿 Arbuste / Autre plante</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-save" onclick="sauvegarderNouvelleCategorie()">Créer la catégorie</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE 2 : AJOUTER / MODIFIER UNE VARIÉTÉ -->
+    <div id="modal-arbre" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-titre">Ajouter une variété</h3>
+                <button class="btn-close" onclick="fermerModalArbre()">✕</button>
+            </div>
+
+            <div class="form-group">
+                <label>Nom de la variété *</label>
+                <input type="text" id="form-nom" class="form-control" placeholder="Ex: Reine des Reinettes">
+            </div>
+
+            <div class="form-group">
+                <label>Photo de l'arbre ou du fruit</label>
+                <input type="file" id="form-photo-file" accept="image/*" class="form-control" onchange="previsualiserPhoto(event)">
+                <img id="form-photo-preview" src="" class="photo-preview">
+            </div>
+
+            <div class="form-group">
+                <label>Emplacement dans le verger</label>
+                <input type="text" id="form-emplacement" class="form-control" placeholder="Ex: Rangée 2 - Arbre 4">
+            </div>
+
+            <div class="form-group">
+                <label>Période de récolte</label>
+                <input type="text" id="form-recolte" class="form-control" placeholder="Ex: Septembre - Octobre">
+            </div>
+
+            <div class="form-group">
+                <label>Porte-greffe / Année de plantation</label>
+                <input type="text" id="form-portegreffe" class="form-control" placeholder="Ex: M9 (planté en 2022)">
+            </div>
+
+            <div class="form-group">
+                <label>Notes et observations</label>
+                <textarea id="form-notes" class="form-control" placeholder="Ex: Bonne production, goût sucré..."></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-save" onclick="sauvegarderArbre()">Enregistrer la variété</button>
+                <button id="btn-supprimer" class="btn-delete hidden" onclick="supprimerArbre()">Supprimer cette variété</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CLE_STOCKAGE = "verger_fabrice_data_v2";
+        const CLE_HERO = "verger_fabrice_hero_v2";
+        const photoParDefaut = "https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&w=800&q=80";
+
+        function creerArbre(nom) {
+            return {
+                id: Date.now() + Math.random().toString(36).substr(2, 5),
+                nom: nom,
+                emplacement: "À définir",
+                recolte: "À renseigner",
+                porteGreffe: "À renseigner",
+                notes: "Aucune note pour le moment.",
+                photo: photoParDefaut
+            };
+        }
+
+        const donneesInitiales = [
+            { categorie: "Pommiers", icone: "🍎", arbres: ["Grand Alexandre", "Argilière", "Winter Banana", "Red Love", "Calville Rouge d'Hiver", "Reine des Reinettes", "Rode de Boskoop", "Vitalstar", "Santana"].map(creerArbre) },
+            { categorie: "Poiriers", icone: "🍐", arbres: ["Comice", "Conférence", "Beurré Hardy", "Marguerite Marillat", "Louise d'Avranches"].map(creerArbre) },
+            { categorie: "Pruniers", icone: "🟣", arbres: ["Sanguine de Wismes", "Opal", "Claude d'Altan"].map(creerArbre) },
+            { categorie: "Abricotiers", icone: "🍑", arbres: ["Bergeron", "Orangered", "Melitopolski Chernyy"].map(creerArbre) },
+            { categorie: "Amandiers", icone: "🌰", arbres: ["Robijn", "Vairo"].map(creerArbre) },
+            { categorie: "Nashis", icone: "🍏", arbres: ["Yu-Hong", "Reddy Robin"].map(creerArbre) },
+            { categorie: "Noisetiers", icone: "🥜", arbres: ["Géante de Halle", "Nottingham"].map(creerArbre) },
+            { categorie: "Feijoas", icone: "🥝", arbres: ["Coolidge", "Mammouth"].map(creerArbre) },
+            { categorie: "Châtaigniers", icone: "🦔", arbres: ["De Lyon"].map(creerArbre) },
+            { categorie: "Agrumes", icone: "🍊", arbres: ["Citrange Morton", "Citrumquat", "Sandford Venasca", "Citrangequat"].map(creerArbre) },
+            { categorie: "Noyers", icone: "🧠", arbres: ["Franquette", "Parents"].map(creerArbre) },
+            { categorie: "Asiminiers", icone: "🥭", arbres: ["Susquehanna", "Taytwo", "Triloba"].map(creerArbre) },
+            { categorie: "Kakis", icone: "🍅", arbres: ["Jiro", "Giant-Fuyu", "Rojo Brillante"].map(creerArbre) },
+            { categorie: "Cornus Mas", icone: "🍒", arbres: ["Jantarnyj", "Szafer"].map(creerArbre) },
+            { categorie: "Autres", icone: "🌿", arbres: ["Ehretia Dicksonii", "Pyrocrania Danielli", "Pseudocydonia Sinensis", "Cydolus N°2", "Cognassier rouge Kirmizi Ayva"].map(creerArbre) }
+        ];
+
+        let verger = [];
+        try {
+            const saved = localStorage.getItem(CLE_STOCKAGE);
+            verger = saved ? JSON.parse(saved) : donneesInitiales;
+        } catch (e) {
+            verger = donneesInitiales;
+        }
+
+        const heroSaved = localStorage.getItem(CLE_HERO);
+        if (heroSaved) {
+            document.getElementById('hero-banner').style.backgroundImage = `linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.72)), url('${heroSaved}')`;
+        }
+
+        let categorieActiveIndex = null;
+        let editionCatIndex = null;
+        let editionArbreIndex = null;
+        let photoTemporaire = photoParDefaut;
+
+        function sauvegarderDansNavigateur() {
+            try {
+                localStorage.setItem(CLE_STOCKAGE, JSON.stringify(verger));
+                mettreAJourCompteur();
+            } catch (e) {
+                alert("Attention : la mémoire du navigateur est pleine. Pense à faire une sauvegarde !");
+            }
+        }
+
+        function mettreAJourCompteur() {
+            const totalArbres = verger.reduce((acc, cat) => acc + cat.arbres.length, 0);
+            document.getElementById('compteur-total').innerText = `${verger.length} catégories • ${totalArbres} variétés au verger`;
+        }
+
+        function compresserImage(file, maxWidth, callback) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > maxWidth) {
+                        height = Math.round((height * maxWidth) / width);
+                        width = maxWidth;
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    callback(canvas.toDataURL('image/jpeg', 0.75));
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function changerPhotoHero(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            compresserImage(file, 1000, (base64) => {
+                localStorage.setItem(CLE_HERO, base64);
+                document.getElementById('hero-banner').style.backgroundImage = `linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.72)), url('${base64}')`;
+            });
+        }
+
+        // ACTION DU BOUTON FLOTTANT SELON L'ÉCRAN
+        function actionBoutonFlottant() {
+            if (categorieActiveIndex === null) {
+                ouvrirModalCategorie();
+            } else {
+                ouvrirModalAjoutArbre();
+            }
+        }
+
+        // ÉCRAN 1 : ACCUEIL (CATÉGORIES)
+        function afficherCategories() {
+            categorieActiveIndex = null;
+            document.getElementById('champ-recherche').value = '';
+            document.getElementById('ecran-categories').classList.remove('hidden');
+            document.getElementById('ecran-arbres').classList.add('hidden');
+            
+            const fab = document.getElementById('bouton-flottant');
+            fab.classList.remove('hidden');
+            fab.innerText = "+ Nouvelle catégorie";
+            
+            const grille = document.getElementById('grille-categories');
+            grille.innerHTML = '';
+
+            verger.forEach((cat, index) => {
+                const btn = document.createElement('div');
+                btn.className = 'cat-btn';
+                btn.onclick = () => afficherArbres(index);
+                btn.innerHTML = `
+                    <div class="cat-icon">${cat.icone}</div>
+                    <div class="cat-title">${cat.categorie}</div>
+                    <div class="cat-count">${cat.arbres.length} variété${cat.arbres.length > 1 ? 's' : ''}</div>
+                `;
+                grille.appendChild(btn);
+            });
+            mettreAJourCompteur();
+        }
+
+        // ÉCRAN 2 : LISTE DES VARIÉTÉS D'UNE CATÉGORIE
+        function afficherArbres(indexCategorie) {
+            categorieActiveIndex = indexCategorie;
+            const cat = verger[indexCategorie];
+            
+            document.getElementById('ecran-categories').classList.add('hidden');
+            document.getElementById('ecran-arbres').classList.remove('hidden');
+            document.getElementById('btn-supprimer-cat').classList.remove('hidden');
+            document.getElementById('titre-categorie').innerText = `${cat.icone} ${cat.categorie}`;
+
+            const fab = document.getElementById('bouton-flottant');
+            fab.classList.remove('hidden');
+            fab.innerText = "+ Ajouter une variété";
+
+            const items = cat.arbres.map((arbre, aIdx) => ({
+                arbre: arbre,
+                catIndex: indexCategorie,
+                arbreIndex: aIdx,
+                categorieNom: cat.categorie
+            }));
+
+            genererCartes(items, false);
+            window.scrollTo(0, 0);
+        }
+
+        function genererCartes(listeObjets, afficherCategorie = false) {
+            const conteneur = document.getElementById('liste-arbres');
+            conteneur.innerHTML = '';
+
+            if (listeObjets.length === 0) {
+                conteneur.innerHTML = '<p style="text-align:center; color: var(--gris); padding: 30px;">Aucune variété dans cette catégorie pour le moment.<br>Clique sur <strong>+ Ajouter une variété</strong> en bas à droite.</p>';
+                return;
+            }
+
+            listeObjets.forEach(item => {
+                const { arbre, catIndex, arbreIndex, categorieNom } = item;
+                const card = document.createElement('div');
+                card.className = 'arbre-card';
+                const badgeCategorie = afficherCategorie ? `<span style="font-size:0.8rem; color:var(--gris); font-weight:normal;"> (${categorieNom})</span>` : '';
+                
+                card.innerHTML = `
+                    <img src="${arbre.photo}" alt="${arbre.nom}" class="arbre-img">
+                    <div class="arbre-content">
+                        <div class="arbre-header">
+                            <div class="arbre-nom">${arbre.nom}${badgeCategorie}</div>
+                            <div class="arbre-emplacement">${arbre.emplacement}</div>
+                        </div>
+                        <div class="arbre-infos">
+                            <strong>Récolte :</strong> ${arbre.recolte}<br>
+                            <strong>Porte-greffe :</strong> ${arbre.porteGreffe}
+                        </div>
+                        <div class="arbre-notes">
+                            ${arbre.notes}
+                        </div>
+                        <button class="btn-edit-card" onclick="ouvrirModalEditionArbre(${catIndex}, ${arbreIndex})">✏️ Modifier la fiche / photo</button>
+                    </div>
+                `;
+                conteneur.appendChild(card);
+            });
+        }
+
+        // RECHERCHE
+        function rechercherArbre() {
+            const texte = document.getElementById('champ-recherche').value.toLowerCase().trim();
+            if (texte === '') {
+                afficherCategories();
+                return;
+            }
+
+            document.getElementById('ecran-categories').classList.add('hidden');
+            document.getElementById('ecran-arbres').classList.remove('hidden');
+            document.getElementById('btn-supprimer-cat').classList.add('hidden');
+            document.getElementById('bouton-flottant').classList.add('hidden');
+            document.getElementById('titre-categorie').innerText = `Résultats de recherche`;
+
+            const resultats = [];
+            verger.forEach((cat, cIdx) => {
+                cat.arbres.forEach((arbre, aIdx) => {
+                    if (arbre.nom.toLowerCase().includes(texte) || cat.categorie.toLowerCase().includes(texte)) {
+                        resultats.push({ arbre, catIndex: cIdx, arbreIndex: aIdx, categorieNom: cat.categorie });
+                    }
+                });
+            });
+
+            genererCartes(resultats, true);
+        }
+
+        // GESTION DES CATÉGORIES (CRÉATION & SUPPRESSION)
+        function ouvrirModalCategorie() {
+            document.getElementById('cat-nom').value = '';
+            document.getElementById('cat-icone').value = '🌳';
+            document.getElementById('modal-categorie').classList.remove('hidden');
+        }
+
+        function fermerModalCategorie() {
+            document.getElementById('modal-categorie').classList.add('hidden');
+        }
+
+        function sauvegarderNouvelleCategorie() {
+            const nom = document.getElementById('cat-nom').value.trim();
+            const icone = document.getElementById('cat-icone').value;
+            if (!nom) {
+                alert("Indique un nom pour la catégorie.");
+                return;
+            }
+            verger.push({
+                categorie: nom,
+                icone: icone,
+                arbres: []
+            });
+            sauvegarderDansNavigateur();
+            fermerModalCategorie();
+            afficherCategories();
+        }
+
+        function supprimerCategorieActive() {
+            if (categorieActiveIndex === null) return;
+            const cat = verger[categorieActiveIndex];
+            const message = cat.arbres.length > 0 
+                ? `Attention : la catégorie "${cat.categorie}" contient ${cat.arbres.length} variété(s). Voulez-vous vraiment tout supprimer ?`
+                : `Voulez-vous supprimer la catégorie "${cat.categorie}" ?`;
+
+            if (confirm(message)) {
+                verger.splice(categorieActiveIndex, 1);
+                sauvegarderDansNavigateur();
+                afficherCategories();
+            }
+        }
+
+        // GESTION DES VARIÉTÉS (AJOUT, MODIFICATION, SUPPRESSION)
+        function ouvrirModalAjoutArbre() {
+            editionCatIndex = categorieActiveIndex;
+            editionArbreIndex = null;
+            
+            const catNom = verger[categorieActiveIndex].categorie;
+            document.getElementById('modal-titre').innerText = `Ajouter dans ${catNom}`;
+            document.getElementById('btn-supprimer').classList.add('hidden');
+            
+            document.getElementById('form-nom').value = '';
+            document.getElementById('form-emplacement').value = '';
+            document.getElementById('form-recolte').value = '';
+            document.getElementById('form-portegreffe').value = '';
+            document.getElementById('form-notes').value = '';
+            document.getElementById('form-photo-file').value = '';
+            
+            photoTemporaire = photoParDefaut;
+            document.getElementById('form-photo-preview').src = photoTemporaire;
+            
+            document.getElementById('modal-arbre').classList.remove('hidden');
+        }
+
+        function ouvrirModalEditionArbre(catIndex, arbreIndex) {
+            editionCatIndex = catIndex;
+            editionArbreIndex = arbreIndex;
+            const arbre = verger[catIndex].arbres[arbreIndex];
+
+            document.getElementById('modal-titre').innerText = "Modifier la variété";
+            document.getElementById('btn-supprimer').classList.remove('hidden');
+            
+            document.getElementById('form-nom').value = arbre.nom;
+            document.getElementById('form-emplacement').value = arbre.emplacement;
+            document.getElementById('form-recolte').value = arbre.recolte;
+            document.getElementById('form-portegreffe').value = arbre.porteGreffe;
+            document.getElementById('form-notes').value = arbre.notes;
+            document.getElementById('form-photo-file').value = '';
+
+            photoTemporaire = arbre.photo;
+            document.getElementById('form-photo-preview').src = photoTemporaire;
+
+            document.getElementById('modal-arbre').classList.remove('hidden');
+        }
+
+        function fermerModalArbre() {
+            document.getElementById('modal-arbre').classList.add('hidden');
+        }
+
+        function previsualiserPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            compresserImage(file, 800, (base64) => {
+                photoTemporaire = base64;
+                document.getElementById('form-photo-preview').src = base64;
+            });
+        }
+
+        function sauvegarderArbre() {
+            const nom = document.getElementById('form-nom').value.trim();
+            if (!nom) {
+                alert("Indique au moins le nom de la variété.");
+                return;
+            }
+
+            const nouvelObjetArbre = {
+                id: editionArbreIndex !== null ? verger[editionCatIndex].arbres[editionArbreIndex].id : Date.now().toString(),
+                nom: nom,
+                emplacement: document.getElementById('form-emplacement').value.trim() || "À définir",
+                recolte: document.getElementById('form-recolte').value.trim() || "À renseigner",
+                porteGreffe: document.getElementById('form-portegreffe').value.trim() || "À renseigner",
+                notes: document.getElementById('form-notes').value.trim() || "Aucune note.",
+                photo: photoTemporaire
+            };
+
+            if (editionArbreIndex !== null) {
+                verger[editionCatIndex].arbres[editionArbreIndex] = nouvelObjetArbre;
+            } else {
+                verger[editionCatIndex].arbres.push(nouvelObjetArbre);
+            }
+
+            sauvegarderDansNavigateur();
+            fermerModalArbre();
+
+            if (document.getElementById('champ-recherche').value.trim() !== '') {
+                rechercherArbre();
+            } else {
+                afficherArbres(editionCatIndex);
+            }
+        }
+
+        function supprimerArbre() {
+            if (confirm("Voulez-vous vraiment supprimer cette variété ?")) {
+                verger[editionCatIndex].arbres.splice(editionArbreIndex, 1);
+                sauvegarderDansNavigateur();
+                fermerModalArbre();
+                if (document.getElementById('champ-recherche').value.trim() !== '') {
+                    rechercherArbre();
+                } else {
+                    afficherArbres(editionCatIndex);
+                }
+            }
+        }
+
+        // SAUVEGARDE / RESTAURATION
+        function exporterDonnees() {
+            const dataStr = JSON.stringify({ verger: verger, hero: localStorage.getItem(CLE_HERO) });
+            const blob = new Blob([dataStr], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `sauvegarde-verger-fabrice.json`;
+            a.click();
+        }
+
+        function importerDonnees(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.verger) {
+                        verger = data.verger;
+                        sauvegarderDansNavigateur();
+                    }
+                    if (data.hero) {
+                        localStorage.setItem(CLE_HERO, data.hero);
+                        document.getElementById('hero-banner').style.backgroundImage = `linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.72)), url('${data.hero}')`;
+                    }
+                    afficherCategories();
+                    alert("Sauvegarde restaurée avec succès !");
+                } catch (err) {
+                    alert("Fichier de sauvegarde invalide.");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // Lancement
+        afficherCategories();
+    </script>
+</body>
+</html>
