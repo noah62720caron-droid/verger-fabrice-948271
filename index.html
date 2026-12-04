@@ -147,7 +147,7 @@
             border-radius: 12px;
         }
 
-        /* En-tête de catégorie (Retour + Supprimer catégorie) */
+        /* En-tête de catégorie */
         .header-categorie {
             display: flex;
             justify-content: space-between;
@@ -185,7 +185,7 @@
             cursor: pointer;
         }
 
-        /* Cartes des variétés */
+        /* Cartes des variétés et Carrousel */
         .arbres-list {
             display: flex;
             flex-direction: column;
@@ -201,11 +201,80 @@
             flex-direction: column;
         }
 
+        .carousel-wrapper {
+            position: relative;
+            width: 100%;
+            height: 210px;
+            background-color: var(--vert-clair);
+            overflow: hidden;
+            user-select: none;
+        }
+
         .arbre-img {
             width: 100%;
-            height: 190px;
+            height: 100%;
             object-fit: cover;
-            background-color: var(--vert-clair);
+            display: block;
+            cursor: zoom-in;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: var(--blanc);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+        }
+
+        .carousel-prev { left: 10px; }
+        .carousel-next { right: 10px; }
+
+        .carousel-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.55);
+            color: var(--blanc);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 12px;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+            background: rgba(0,0,0,0.3);
+            padding: 4px 8px;
+            border-radius: 10px;
+        }
+
+        .carousel-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+        }
+
+        .carousel-dot.active {
+            background: var(--blanc);
+            transform: scale(1.25);
         }
 
         .arbre-content {
@@ -265,7 +334,7 @@
             cursor: pointer;
         }
 
-        /* Bouton flottant en bas à droite */
+        /* Bouton flottant */
         .fab-add {
             position: fixed;
             bottom: 20px;
@@ -286,11 +355,11 @@
             transform: scale(0.96);
         }
 
-        /* Fenêtres Modales */
+        /* Modales */
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.6);
+            background: rgba(0,0,0,0.65);
             display: flex;
             align-items: flex-end;
             justify-content: center;
@@ -370,13 +439,55 @@
             resize: vertical;
         }
 
-        .photo-preview {
-            width: 100%;
-            height: 150px;
-            object-fit: cover;
-            border-radius: 12px;
-            margin-top: 8px;
+        /* Grille de gestion des photos dans le formulaire */
+        .photos-edit-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .photo-thumb-box {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #d5ddd9;
             background: var(--vert-clair);
+        }
+
+        .photo-thumb-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .btn-del-thumb {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: rgba(192, 57, 43, 0.9);
+            color: white;
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-add-photos-label {
+            display: block;
+            text-align: center;
+            background: var(--vert-clair);
+            color: var(--vert-fonce);
+            border: 1px dashed var(--vert-fonce);
+            padding: 11px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
         }
 
         .modal-actions {
@@ -405,6 +516,58 @@
             border-radius: 14px;
             font-size: 0.9rem;
             font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Visionneuse Plein Écran (Lightbox) */
+        .lightbox-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 300;
+            padding: 16px;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 78vh;
+            border-radius: 12px;
+            object-fit: contain;
+        }
+
+        .lightbox-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 16px;
+            color: white;
+        }
+
+        .lightbox-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.3rem;
             cursor: pointer;
         }
 
@@ -462,7 +625,7 @@
             </div>
         </div>
 
-        <!-- ÉCRAN 2 : La liste des variétés d'une catégorie -->
+        <!-- ÉCRAN 2 : La liste des variétés -->
         <div id="ecran-arbres" class="hidden">
             <div class="header-categorie">
                 <div class="header-gauche">
@@ -489,23 +652,41 @@
 
             <div class="form-group">
                 <label>Nom de l'espèce / catégorie *</label>
-                <input type="text" id="cat-nom" class="form-control" placeholder="Ex: Figuiers, Pêchers, Vignes...">
+                <input type="text" id="cat-nom" class="form-control" placeholder="Ex: Mûriers, Figuiers, Pêchers...">
             </div>
 
             <div class="form-group">
                 <label>Choisir une icône</label>
                 <select id="cat-icone" class="form-control">
-                    <option value="🌳">🌳 Arbre (générique)</option>
-                    <option value="🍎">🍎 Pommier</option>
-                    <option value="🍐">🍐 Poirier</option>
-                    <option value="🍑">🍑 Pêcher / Abricotier</option>
-                    <option value="🍒">🍒 Cerisier / Petits fruits rouges</option>
-                    <option value="🟣">🟣 Prunier / Figuier</option>
-                    <option value="🍇">🍇 Vigne / Raisin</option>
-                    <option value="🍊">🍊 Agrume</option>
-                    <option value="🥝">🥝 Kiwi / Feijoa</option>
-                    <option value="🌰">🌰 Châtaignier / Amandier / Noyer</option>
-                    <option value="🌿">🌿 Arbuste / Autre plante</option>
+                    <option value="🌳">🌳 Arbre fruitier (générique)</option>
+                    <option value="🫐">🫐 Mûre / Myrtille / Cassis / Baies</option>
+                    <option value="🍓">🍓 Fraise</option>
+                    <option value="🍒">🍒 Cerise / Framboise / Griotte</option>
+                    <option value="🍎">🍎 Pomme rouge</option>
+                    <option value="🍏">🍏 Pomme verte / Nashi</option>
+                    <option value="🍐">🍐 Poire / Coing</option>
+                    <option value="🍑">🍑 Pêche / Abricot / Nectarine</option>
+                    <option value="🟣">🟣 Prune / Mirabelle / Quetsche</option>
+                    <option value="🍇">🍇 Raisin / Vigne</option>
+                    <option value="fig">FIGUE (Violette) - utiliser 🟣 ou 🫒</option>
+                    <option value="🍊">🍊 Orange / Clémentine / Mandarine</option>
+                    <option value="🍋">🍋 Citron / Yuzu / Cédrat</option>
+                    <option value="🥝">🥝 Kiwi / Kiwaï / Feijoa</option>
+                    <option value="🍅">🍅 Kaki / Grenade / Tomate</option>
+                    <option value="🥭">🥭 Mangue / Asimine</option>
+                    <option value="🍌">🍌 Banane / Asiminier</option>
+                    <option value="🍍">🍍 Ananas</option>
+                    <option value="🍉">🍉 Pastèque</option>
+                    <option value="🍈">🍈 Melon</option>
+                    <option value="🫒">🫒 Olive / Olivier</option>
+                    <option value="🥑">🥑 Avocat</option>
+                    <option value="🌰">🌰 Châtaigne / Marron / Amande / Noisette</option>
+                    <option value="🥜">🥜 Noisette / Arachide</option>
+                    <option value="🧠">🧠 Noix / Noyer</option>
+                    <option value="🥥">🥥 Noix de coco</option>
+                    <option value="🦔">🦔 Bogue de châtaigne</option>
+                    <option value="🌺">🌺 Arbuste à fleurs / Exotique</option>
+                    <option value="🌿">🌿 Plante aromatique / Autre</option>
                 </select>
             </div>
 
@@ -529,9 +710,10 @@
             </div>
 
             <div class="form-group">
-                <label>Photo de l'arbre ou du fruit</label>
-                <input type="file" id="form-photo-file" accept="image/*" class="form-control" onchange="previsualiserPhoto(event)">
-                <img id="form-photo-preview" src="" class="photo-preview">
+                <label>Photos de l'arbre ou des fruits (plusieurs possibles)</label>
+                <label for="form-photo-file" class="btn-add-photos-label">📷 Ajouter une ou plusieurs photos</label>
+                <input type="file" id="form-photo-file" accept="image/*" multiple class="hidden" onchange="ajouterPhotosFormulaire(event)">
+                <div id="form-photos-grid" class="photos-edit-grid"></div>
             </div>
 
             <div class="form-group">
@@ -561,10 +743,24 @@
         </div>
     </div>
 
+    <!-- VISIONNEUSE PLEIN ÉCRAN (QUAND ON CLIQUE SUR UNE PHOTO) -->
+    <div id="lightbox" class="lightbox-overlay hidden" onclick="fermerLightbox(event)">
+        <button class="lightbox-close" onclick="fermerLightbox(event, true)">✕</button>
+        <img id="lightbox-img" src="" class="lightbox-img">
+        <div class="lightbox-controls" id="lightbox-controls">
+            <button class="lightbox-btn" onclick="naviguerLightbox(-1, event)">‹ Précédente</button>
+            <span id="lightbox-counter">1 / 1</span>
+            <button class="lightbox-btn" onclick="naviguerLightbox(1, event)">Suivante ›</button>
+        </div>
+    </div>
+
     <script>
         const CLE_STOCKAGE = "verger_fabrice_data_v2";
         const CLE_HERO = "verger_fabrice_hero_v2";
         const photoParDefaut = "https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&w=800&q=80";
+
+        // Nettoyage de l'option aide éventuelle dans le select d'icônes
+        document.querySelector('#cat-icone option[value="fig"]')?.remove();
 
         function creerArbre(nom) {
             return {
@@ -574,7 +770,7 @@
                 recolte: "À renseigner",
                 porteGreffe: "À renseigner",
                 notes: "Aucune note pour le moment.",
-                photo: photoParDefaut
+                photos: [photoParDefaut]
             };
         }
 
@@ -596,10 +792,26 @@
             { categorie: "Autres", icone: "🌿", arbres: ["Ehretia Dicksonii", "Pyrocrania Danielli", "Pseudocydonia Sinensis", "Cydolus N°2", "Cognassier rouge Kirmizi Ayva"].map(creerArbre) }
         ];
 
+        // Compatibilité automatique avec les anciennes fiches à 1 photo
+        function normaliserPhotosArbre(arbre) {
+            if (Array.isArray(arbre.photos) && arbre.photos.length > 0) {
+                return arbre.photos;
+            }
+            if (arbre.photo) {
+                return [arbre.photo];
+            }
+            return [photoParDefaut];
+        }
+
         let verger = [];
         try {
             const saved = localStorage.getItem(CLE_STOCKAGE);
             verger = saved ? JSON.parse(saved) : donneesInitiales;
+            verger.forEach(cat => {
+                cat.arbres.forEach(a => {
+                    a.photos = normaliserPhotosArbre(a);
+                });
+            });
         } catch (e) {
             verger = donneesInitiales;
         }
@@ -612,14 +824,19 @@
         let categorieActiveIndex = null;
         let editionCatIndex = null;
         let editionArbreIndex = null;
-        let photoTemporaire = photoParDefaut;
+        let photosTemporaires = [];
+        let indexSlideCartes = {}; // Mémorise la photo affichée sur chaque carte
+
+        // Variables visionneuse plein écran
+        let lightboxPhotos = [];
+        let lightboxIndex = 0;
 
         function sauvegarderDansNavigateur() {
             try {
                 localStorage.setItem(CLE_STOCKAGE, JSON.stringify(verger));
                 mettreAJourCompteur();
             } catch (e) {
-                alert("Attention : la mémoire du navigateur est pleine. Pense à faire une sauvegarde !");
+                alert("Attention : la mémoire du navigateur est presque pleine. Pense à faire une sauvegarde !");
             }
         }
 
@@ -644,7 +861,7 @@
                     canvas.height = height;
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, width, height);
-                    callback(canvas.toDataURL('image/jpeg', 0.75));
+                    callback(canvas.toDataURL('image/jpeg', 0.72));
                 };
                 img.src = event.target.result;
             };
@@ -660,7 +877,6 @@
             });
         }
 
-        // ACTION DU BOUTON FLOTTANT SELON L'ÉCRAN
         function actionBoutonFlottant() {
             if (categorieActiveIndex === null) {
                 ouvrirModalCategorie();
@@ -669,7 +885,7 @@
             }
         }
 
-        // ÉCRAN 1 : ACCUEIL (CATÉGORIES)
+        // ÉCRAN 1 : CATÉGORIES
         function afficherCategories() {
             categorieActiveIndex = null;
             document.getElementById('champ-recherche').value = '';
@@ -697,7 +913,7 @@
             mettreAJourCompteur();
         }
 
-        // ÉCRAN 2 : LISTE DES VARIÉTÉS D'UNE CATÉGORIE
+        // ÉCRAN 2 : VARIÉTÉS
         function afficherArbres(indexCategorie) {
             categorieActiveIndex = indexCategorie;
             const cat = verger[indexCategorie];
@@ -727,18 +943,40 @@
             conteneur.innerHTML = '';
 
             if (listeObjets.length === 0) {
-                conteneur.innerHTML = '<p style="text-align:center; color: var(--gris); padding: 30px;">Aucune variété dans cette catégorie pour le moment.<br>Clique sur <strong>+ Ajouter une variété</strong> en bas à droite.</p>';
+                conteneur.innerHTML = '<p style="text-align:center; color: var(--gris); padding: 30px;">Aucune variété dans cette catégorie.<br>Clique sur <strong>+ Ajouter une variété</strong> en bas à droite.</p>';
                 return;
             }
 
             listeObjets.forEach(item => {
                 const { arbre, catIndex, arbreIndex, categorieNom } = item;
+                const photos = normaliserPhotosArbre(arbre);
+                const cardKey = `${catIndex}-${arbreIndex}`;
+                if (indexSlideCartes[cardKey] === undefined || indexSlideCartes[cardKey] >= photos.length) {
+                    indexSlideCartes[cardKey] = 0;
+                }
+                const currentIdx = indexSlideCartes[cardKey];
+
                 const card = document.createElement('div');
                 card.className = 'arbre-card';
                 const badgeCategorie = afficherCategorie ? `<span style="font-size:0.8rem; color:var(--gris); font-weight:normal;"> (${categorieNom})</span>` : '';
                 
+                const hasMultiple = photos.length > 1;
+                const dotsHtml = hasMultiple ? `
+                    <div class="carousel-dots" id="dots-${cardKey}">
+                        ${photos.map((_, idx) => `<span class="carousel-dot ${idx === currentIdx ? 'active' : ''}" onclick="allerSlide('${cardKey}', ${catIndex}, ${arbreIndex}, ${idx}, event)"></span>`).join('')}
+                    </div>
+                ` : '';
+
                 card.innerHTML = `
-                    <img src="${arbre.photo}" alt="${arbre.nom}" class="arbre-img">
+                    <div class="carousel-wrapper" id="carousel-${cardKey}">
+                        <img src="${photos[currentIdx]}" alt="${arbre.nom}" class="arbre-img" id="img-${cardKey}" onclick="ouvrirLightbox(${catIndex}, ${arbreIndex}, '${cardKey}')">
+                        ${hasMultiple ? `
+                            <button class="carousel-btn carousel-prev" onclick="changerSlide('${cardKey}', ${catIndex}, ${arbreIndex}, -1, event)">‹</button>
+                            <button class="carousel-btn carousel-next" onclick="changerSlide('${cardKey}', ${catIndex}, ${arbreIndex}, 1, event)">›</button>
+                            <div class="carousel-badge" id="badge-${cardKey}">${currentIdx + 1} / ${photos.length}</div>
+                            ${dotsHtml}
+                        ` : ''}
+                    </div>
                     <div class="arbre-content">
                         <div class="arbre-header">
                             <div class="arbre-nom">${arbre.nom}${badgeCategorie}</div>
@@ -751,11 +989,80 @@
                         <div class="arbre-notes">
                             ${arbre.notes}
                         </div>
-                        <button class="btn-edit-card" onclick="ouvrirModalEditionArbre(${catIndex}, ${arbreIndex})">✏️ Modifier la fiche / photo</button>
+                        <button class="btn-edit-card" onclick="ouvrirModalEditionArbre(${catIndex}, ${arbreIndex})">✏️ Modifier la fiche / photos (${photos.length})</button>
                     </div>
                 `;
                 conteneur.appendChild(card);
+
+                // Gestion du glissement au doigt (swipe) sur mobile
+                if (hasMultiple) {
+                    const zone = card.querySelector(`#carousel-${cardKey}`);
+                    let touchStartX = 0;
+                    zone.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+                    zone.addEventListener('touchend', e => {
+                        const diff = touchStartX - e.changedTouches[0].screenX;
+                        if (Math.abs(diff) > 40) {
+                            changerSlide(cardKey, catIndex, arbreIndex, diff > 0 ? 1 : -1, e);
+                        }
+                    }, { passive: true });
+                }
             });
+        }
+
+        function changerSlide(cardKey, catIndex, arbreIndex, direction, event) {
+            if (event) event.stopPropagation();
+            const photos = verger[catIndex].arbres[arbreIndex].photos;
+            let nextIdx = (indexSlideCartes[cardKey] + direction + photos.length) % photos.length;
+            allerSlide(cardKey, catIndex, arbreIndex, nextIdx);
+        }
+
+        function allerSlide(cardKey, catIndex, arbreIndex, targetIdx, event) {
+            if (event) event.stopPropagation();
+            const photos = verger[catIndex].arbres[arbreIndex].photos;
+            indexSlideCartes[cardKey] = targetIdx;
+
+            const imgEl = document.getElementById(`img-${cardKey}`);
+            const badgeEl = document.getElementById(`badge-${cardKey}`);
+            const dotsEl = document.getElementById(`dots-${cardKey}`);
+
+            if (imgEl) imgEl.src = photos[targetIdx];
+            if (badgeEl) badgeEl.innerText = `${targetIdx + 1} / ${photos.length}`;
+            if (dotsEl) {
+                Array.from(dotsEl.children).forEach((dot, idx) => {
+                    dot.classList.toggle('active', idx === targetIdx);
+                });
+            }
+        }
+
+        // VISIONNEUSE PLEIN ÉCRAN (LIGHTBOX)
+        function ouvrirLightbox(catIndex, arbreIndex, cardKey) {
+            lightboxPhotos = verger[catIndex].arbres[arbreIndex].photos;
+            lightboxIndex = indexSlideCartes[cardKey] || 0;
+            majLightbox();
+            document.getElementById('lightbox').classList.remove('hidden');
+        }
+
+        function majLightbox() {
+            document.getElementById('lightbox-img').src = lightboxPhotos[lightboxIndex];
+            const controls = document.getElementById('lightbox-controls');
+            if (lightboxPhotos.length > 1) {
+                controls.classList.remove('hidden');
+                document.getElementById('lightbox-counter').innerText = `${lightboxIndex + 1} / ${lightboxPhotos.length}`;
+            } else {
+                controls.classList.add('hidden');
+            }
+        }
+
+        function naviguerLightbox(dir, event) {
+            event.stopPropagation();
+            lightboxIndex = (lightboxIndex + dir + lightboxPhotos.length) % lightboxPhotos.length;
+            majLightbox();
+        }
+
+        function fermerLightbox(event, force = false) {
+            if (force || event.target.id === 'lightbox') {
+                document.getElementById('lightbox').classList.add('hidden');
+            }
         }
 
         // RECHERCHE
@@ -784,7 +1091,7 @@
             genererCartes(resultats, true);
         }
 
-        // GESTION DES CATÉGORIES (CRÉATION & SUPPRESSION)
+        // CATÉGORIES
         function ouvrirModalCategorie() {
             document.getElementById('cat-nom').value = '';
             document.getElementById('cat-icone').value = '🌳';
@@ -826,7 +1133,44 @@
             }
         }
 
-        // GESTION DES VARIÉTÉS (AJOUT, MODIFICATION, SUPPRESSION)
+        // VARIÉTÉS & GESTION MULTI-PHOTOS DANS LA MODALE
+        function afficherMiniaturesFormulaire() {
+            const grid = document.getElementById('form-photos-grid');
+            grid.innerHTML = '';
+            photosTemporaires.forEach((src, index) => {
+                const box = document.createElement('div');
+                box.className = 'photo-thumb-box';
+                box.innerHTML = `
+                    <img src="${src}" alt="Photo ${index + 1}">
+                    <button type="button" class="btn-del-thumb" onclick="retirerPhotoFormulaire(${index})">✕</button>
+                `;
+                grid.appendChild(box);
+            });
+        }
+
+        function retirerPhotoFormulaire(index) {
+            photosTemporaires.splice(index, 1);
+            afficherMiniaturesFormulaire();
+        }
+
+        function ajouterPhotosFormulaire(event) {
+            const files = Array.from(event.target.files);
+            if (files.length === 0) return;
+
+            // Si seule la photo générique par défaut était présente, on la remplace automatiquement
+            if (photosTemporaires.length === 1 && photosTemporaires[0] === photoParDefaut) {
+                photosTemporaires = [];
+            }
+
+            files.forEach(file => {
+                compresserImage(file, 800, (base64) => {
+                    photosTemporaires.push(base64);
+                    afficherMiniaturesFormulaire();
+                });
+            });
+            event.target.value = '';
+        }
+
         function ouvrirModalAjoutArbre() {
             editionCatIndex = categorieActiveIndex;
             editionArbreIndex = null;
@@ -842,8 +1186,8 @@
             document.getElementById('form-notes').value = '';
             document.getElementById('form-photo-file').value = '';
             
-            photoTemporaire = photoParDefaut;
-            document.getElementById('form-photo-preview').src = photoTemporaire;
+            photosTemporaires = [photoParDefaut];
+            afficherMiniaturesFormulaire();
             
             document.getElementById('modal-arbre').classList.remove('hidden');
         }
@@ -863,23 +1207,14 @@
             document.getElementById('form-notes').value = arbre.notes;
             document.getElementById('form-photo-file').value = '';
 
-            photoTemporaire = arbre.photo;
-            document.getElementById('form-photo-preview').src = photoTemporaire;
+            photosTemporaires = [...normaliserPhotosArbre(arbre)];
+            afficherMiniaturesFormulaire();
 
             document.getElementById('modal-arbre').classList.remove('hidden');
         }
 
         function fermerModalArbre() {
             document.getElementById('modal-arbre').classList.add('hidden');
-        }
-
-        function previsualiserPhoto(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            compresserImage(file, 800, (base64) => {
-                photoTemporaire = base64;
-                document.getElementById('form-photo-preview').src = base64;
-            });
         }
 
         function sauvegarderArbre() {
@@ -889,6 +1224,8 @@
                 return;
             }
 
+            const photosFinales = photosTemporaires.length > 0 ? photosTemporaires : [photoParDefaut];
+
             const nouvelObjetArbre = {
                 id: editionArbreIndex !== null ? verger[editionCatIndex].arbres[editionArbreIndex].id : Date.now().toString(),
                 nom: nom,
@@ -896,11 +1233,12 @@
                 recolte: document.getElementById('form-recolte').value.trim() || "À renseigner",
                 porteGreffe: document.getElementById('form-portegreffe').value.trim() || "À renseigner",
                 notes: document.getElementById('form-notes').value.trim() || "Aucune note.",
-                photo: photoTemporaire
+                photos: photosFinales
             };
 
             if (editionArbreIndex !== null) {
                 verger[editionCatIndex].arbres[editionArbreIndex] = nouvelObjetArbre;
+                indexSlideCartes[`${editionCatIndex}-${editionArbreIndex}`] = 0;
             } else {
                 verger[editionCatIndex].arbres.push(nouvelObjetArbre);
             }
@@ -948,6 +1286,7 @@
                     const data = JSON.parse(e.target.result);
                     if (data.verger) {
                         verger = data.verger;
+                        verger.forEach(cat => cat.arbres.forEach(a => { a.photos = normaliserPhotosArbre(a); }));
                         sauvegarderDansNavigateur();
                     }
                     if (data.hero) {
